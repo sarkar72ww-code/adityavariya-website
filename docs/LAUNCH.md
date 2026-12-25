@@ -2,7 +2,16 @@
 
 You need a host that runs Node.js 22+, a PostgreSQL 16+ database, and access to the domain's DNS. Keep all accounts in the founder's own name, with two-step verification on.
 
-## Launch
+## Launch on Render (recommended)
+`render.yaml` sets up the website and database together, on paid plans. A free Render database expires after 30 days, so do not use one for real clients.
+
+1. Sign up at render.com with the GitHub account that owns this repository and add a payment method.
+2. **New > Blueprint**, choose this repository and its branch, check the price shown, then apply.
+3. When the website is live, open its **Shell** and run `npm run admin:create`.
+4. In the website's **Settings > Custom Domains**, add `adityavariya.in` first, so `www` redirects to it. Enter the DNS records Render shows at your domain provider, and remove old records or forwarding that conflict.
+5. To run `scripts/backup.sh` from your computer, first allow your IP address in the database's access settings, use the external database URL and set `DATABASE_SSL=require`.
+
+## Launch on another host
 1. Create the database. Set `DATABASE_URL`, `DATABASE_SSL=require` (for a database reached over the internet) and `SITE_URL=https://adityavariya.in` on the host **before building**.
 2. Build with `npm ci && npm run build`. Start with `npm start`.
 3. Run `npm run db:migrate` once now, and again after every code update.

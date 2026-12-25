@@ -49,9 +49,14 @@ export async function audit(userId: number, action: string) {
   await q("INSERT INTO audit (user_id, action) VALUES ($1,$2)", [userId, action]);
 }
 
-/** The address added by the nearest proxy; earlier entries can be forged by the visitor. */
+/**
+ * The visitor's address. CLIENT_IP_HEADER names a header the host always overwrites (Render/Cloudflare:
+ * cf-connecting-ip). Otherwise use the entry added by the nearest proxy; earlier ones can be forged.
+ */
 export async function clientIp() {
-  return (await headers()).get("x-forwarded-for")?.split(",").at(-1)?.trim() || "unknown";
+  const h = await headers(), trusted = process.env.CLIENT_IP_HEADER;
+  if (trusted) return h.get(trusted)?.trim() || "unknown";
+  return h.get("x-forwarded-for")?.split(",").at(-1)?.trim() || "unknown";
 }
 export async function tooMany(key: string, max: number, minutes: number) {
   const r = await one("SELECT count(*)::int n FROM attempts WHERE key=$1 AND at > now() - $2 * interval '1 minute'", [key, minutes]);
