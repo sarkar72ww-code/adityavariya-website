@@ -1,0 +1,36 @@
+# adityavariya.in
+
+Website, private client area and admin panel for the Aditya Variya agency.
+Built with Next.js and PostgreSQL. There is no payment gateway, analytics, or automatic email.
+
+- [Management guide](docs/MANAGEMENT.md): daily use of the admin panel
+- [Launch and backup guide](docs/LAUNCH.md): hosting, domain, backups, recovery
+
+## Run it on a computer
+
+Requires Node.js 22+ and PostgreSQL 16+.
+
+```
+npm install
+cp .env.example .env        # set DATABASE_URL, and SITE_URL=http://localhost:3000
+npm run db:migrate
+npm run admin:create
+npm run dev
+```
+
+## Where things are
+
+| Path | Purpose |
+| --- | --- |
+| `app/(site)` | Public pages and login |
+| `app/portal` | Client area |
+| `app/admin` | Admin panel |
+| `app/actions` | Everything that writes data, with its permission checks |
+| `lib/content.ts` | Default page text and policies |
+| `lib/entities.ts` | Fields shown in the admin panel |
+| `db/schema.sql` | Database structure |
+
+## Tests
+
+`npm run test:e2e` drives a real browser. Use a disposable database only. Build and start the site
+locally first, then pass `ADMIN_EMAIL` and `ADMIN_PASSWORD` for a test admin.
