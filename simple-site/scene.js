@@ -47,10 +47,10 @@ function edges(scene) {
     scene.add(o);
     return { o, side: i % 2 ? 1 : -1, y: ((i >> 1) + (i % 2) * 0.5) / 6, k: 0.55 + ((i * 37) % 10) / 14, sp: 0.2 + ((i * 53) % 10) / 24 };
   });
-  return (t, W, H) => list.forEach((q, i) => {
+  return (t, W, H, mx, my) => list.forEach((q, i) => {
     const small = W < 760, u = Math.min(W, 1300) * (small ? 0.042 : 0.024) * (0.8 + q.k), span = H * 1.35;
     const y = ((q.y * span + scrollY * (q.side > 0 ? 0.22 : 0.3) + t * 6) % span + span) % span;
-    q.o.position.set(q.side * (W / 2 - u * (small ? -0.1 : 1 + q.k * 0.35)), y - span / 2, -60);
+    q.o.position.set(q.side * (W / 2 - u * (small ? -0.1 : 1 + q.k * 0.35)) - mx * 16 * q.k, y - span / 2 - my * 14 * q.k, -60);
     q.o.scale.setScalar(u); q.o.rotation.set(t * q.sp + i, t * q.sp * 0.8 + i * 2 + scrollY * 0.0012, 0);
     q.o.visible = !small || i % 4 < 2;
   });
@@ -82,6 +82,9 @@ function globe(el) {
     const e = document.createElement("span"); e.className = "city" + (i ? "" : " home"); e.textContent = name; el.append(e); return { p, e };
   });
   const orbits = [[1.32, PINK, 1.25, 0.35], [1.5, BLUE, 1.0, -0.5], [1.42, MINT, 1.5, 0.15]].map(([r, color, x, y], i) => { const o = new T.Group(); o.rotation.set(x, y, 0); const s = spark(color, 0.14); o.add(tube(new Circle(r), color, 0.003, 0.1, true, 160), s); root.add(o); return { r, s, i }; });
+  const S = 260, sp = new Float32Array(S * 3), sc = new Float32Array(S * 3).fill(1), sg = new T.BufferGeometry(), sm = new T.PointsMaterial({ map: dotTexture, vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending, size: 3 });
+  for (let i = 0; i < S; i++) { const a = Math.random() * 6.28, d = 1.25 + Math.random() * 2.6; sp.set([Math.cos(a) * d, Math.sin(a) * d * 0.8, Math.random() * 7 - 5], i * 3); }
+  sg.setAttribute("position", new T.BufferAttribute(sp, 3)); sg.setAttribute("color", new T.BufferAttribute(sc, 3)); const stars = new T.Points(sg, sm); stars.frustumCulled = false; root.add(stars);
   let spin = -1.25, vel = 0, tilt = 0.35, grab = null; const v = new T.Vector3(), w = new T.Vector3();
   el.addEventListener("pointerdown", (e) => { grab = { x: e.clientX, y: e.clientY }; el.setPointerCapture(e.pointerId); });
   el.addEventListener("pointermove", (e) => { if (!grab) return; vel = (e.clientX - grab.x) * 0.006; spin += vel; tilt = clamp(tilt + (e.clientY - grab.y) * 0.004, -0.7, 0.9); grab = { x: e.clientX, y: e.clientY }; });
@@ -91,6 +94,8 @@ function globe(el) {
     earth.rotation.set(tilt, spin, 0); pm.size = Math.max(3.2, k * 0.026) * ctx.unit;
     arcs.forEach((q) => { const u = (t * 0.28 + q.i * 0.23) % 1; q.curve.getPoint(u, q.s.position); q.s.material.opacity = Math.sin(u * Math.PI); });
     orbits.forEach((q) => { const u = t * (0.5 - q.i * 0.12) + q.i * 2; q.s.position.set(Math.cos(u) * q.r, Math.sin(u) * q.r, 0); });
+    for (let i = 0; i < S; i++) { let z = sp[i * 3 + 2] + (still ? 0 : dt * 0.8); if (z > 2) z = -5; sp[i * 3 + 2] = z; const l = clamp((z + 5) / 4) * clamp((2 - z) / 0.7); sc[i * 3] = l * 0.8; sc[i * 3 + 1] = l * 0.9; sc[i * 3 + 2] = l; }
+    sg.attributes.position.needsUpdate = sg.attributes.color.needsUpdate = true; sm.size = Math.max(2.6, k * 0.016) * ctx.unit;
     earth.updateWorldMatrix(true, false);
     tags.forEach(({ p, e }) => {
       v.copy(p).applyMatrix4(earth.matrixWorld); w.copy(p).transformDirection(earth.matrixWorld); const front = w.z > 0.28; v.project(camera);
@@ -126,15 +131,32 @@ function graph(el) {
   } };
 }
 
-/** Turning line pattern; sides and colours differ on every page. */
+/** Shapes for the turning flowers: how many copies go round, then the lines of one copy. Units: 95 is the outer edge. */
+const curve = (f, n = 22) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
+const oval = (y, rx, ry) => curve((u) => [Math.sin(u * 6.28319) * rx, y + Math.cos(u * 6.28319) * ry], 36);
+const bend = (a, b, c) => curve((u) => [0, 1].map((k) => (1 - u) ** 2 * a[k] + 2 * u * (1 - u) * b[k] + u * u * c[k]));
+const bend3 = (a, b, c, d) => curve((u) => [0, 1].map((k) => (1 - u) ** 3 * a[k] + 3 * u * (1 - u) ** 2 * b[k] + 3 * u * u * (1 - u) * c[k] + u ** 3 * d[k]));
+const SHAPES = {
+  star: [9, [[0, 95], [24, 34], [-24, 34], [0, 95]]], petal: [12, oval(55, 14, 38)], diamond: [6, [[0, 95], [26, 50], [0, 30], [-26, 50], [0, 95]]],
+  arrow: [24, [[0, 40], [0, 95]], [[-5, 87], [0, 95], [5, 87]]], circle: [9, oval(48, 44, 44)], square: [8, [[0, 101], [31, 70], [0, 39], [-31, 70], [0, 101]]],
+  key: [16, [[-18, 92], [18, 92], [8, 55], [-8, 55], [-18, 92]]], leaf: [10, bend([0, 0], [60, 30], [0, 95]), bend([0, 95], [-20, 55], [0, 0])],
+  gem: [5, [[0, 95], [34, 70], [22, 30], [0, 18], [-22, 30], [-34, 70], [0, 95]]], spoke: [36, [[0, 30], [20, 92]]],
+  heart: [7, bend3([0, 20], [50, 40], [50, 100], [0, 90]), bend3([0, 90], [-50, 100], [-50, 40], [0, 20])],
+};
+/** A 3D line flower that opens when it scrolls into view. Every page has its own shape and colours. */
 function pattern(el) {
-  const n = Number(el.dataset.sides || 4), two = (el.dataset.colors || `${GOLD},${CYAN}`).split(","), root = new T.Group(), rings = [];
-  [[1, 0.42, 8, two[0]], [0.52, 0.24, 8, two[1]], [1.45, 0.2, 12, two[1]]].forEach(([r, size, count, color], j) => {
-    const g = new T.Group();
-    for (let i = 0; i < count; i++) { const a = (i / count) * 6.28319, p = neon(segs(Array.from({ length: n }, (_, k) => new T.Vector3(Math.cos((k / n) * 6.28319) * size, Math.sin((k / n) * 6.28319) * size, 0))), color, 1.4, 0.13); p.position.set(Math.cos(a) * r * 0.62, Math.sin(a) * r * 0.62, 0); p.rotation.set(0, 0.5, a); g.add(p); }
-    root.add(g); rings.push({ g, j });
+  const [count, ...lines] = SHAPES[el.dataset.shape], two = el.dataset.colors.split(","), root = new T.Group();
+  const rings = [[1, 0.5, two[0], 1.7], [0.56, -0.42, two[1], 1.7], [0.27, 0.3, "#ffffff", 1.1]].map(([size, cup, color, w], j) => {
+    const pts = [];
+    for (let i = 0; i < count; i++) { const c = Math.cos((i / count) * 6.28319), n = Math.sin((i / count) * 6.28319); for (const l of lines) { const q = l.map(([x, y]) => { const d = (x * x + y * y) / 9025; return [((x * c - y * n) / 95) * size, ((x * n + y * c) / 95) * size, (d * cup - cup * 0.5) * size]; }); for (let k = 0; k + 1 < q.length; k++) pts.push(...q[k], ...q[k + 1]); } }
+    const g = neon(pts, color, w, 0.14); root.add(g); return { g, j };
   });
-  return { root, fit: (r) => Math.min(r.width, r.height) / 2.5, frame(t) { rings.forEach(({ g, j }) => { g.rotation.set(Math.sin(t * 0.3 + j) * 0.5, Math.cos(t * 0.24 + j) * 0.6, (j % 2 ? -1 : 1) * (t * 0.18 + scrollY * 0.0012)); }); } };
+  let open = still ? 1 : 0;
+  return { root, fit: (r) => Math.min(r.width, r.height) / 2.25, frame(t, dt, k, camera, r, ctx) {
+    if (r.top < ctx.H * 0.82) open = Math.min(1, open + dt / 1.6); const o = Math.max(0.001, ease(open));
+    root.rotation.set(-0.5 + Math.sin(t * 0.4) * 0.35 + ctx.my * 0.3, Math.cos(t * 0.33) * 0.5 + ctx.mx * 0.4, 0);
+    rings.forEach(({ g, j }) => { g.scale.set(o, o, 3 - 2 * o); g.rotation.z = (j % 2 ? -1.7 : 1) * (t * 0.3 + scrollY * 0.001) + (1 - o) * 3; });
+  } };
 }
 
 /** Glossy social icons floating around the hero photo. */
@@ -174,7 +196,7 @@ export function start(canvas) {
   let t = still ? 5 : 0, last = performance.now(), id = 0;
   const frame = (now) => {
     const dt = Math.min(0.05, (now - last) / 1000); last = now; if (!still) t += dt;
-    ctx.mx += (aim.x - ctx.mx) * 0.06; ctx.my += (aim.y - ctx.my) * 0.06; drift(t, ctx.W, ctx.H);
+    ctx.mx += (aim.x - ctx.mx) * 0.06; ctx.my += (aim.y - ctx.my) * 0.06; drift(t, ctx.W, ctx.H, ctx.mx, ctx.my);
     for (const q of items) { const b = q.el.getBoundingClientRect(); if (!(q.root.visible = b.bottom > -160 && b.top < ctx.H + 160)) continue; const k = q.fit(b); q.root.position.set(b.left + b.width / 2 - ctx.W / 2, ctx.H / 2 - b.top - b.height / 2, 0); q.root.scale.setScalar(k); q.frame(t, dt, k, camera, b, ctx); }
     r.render(scene, camera); id = requestAnimationFrame(frame);
   };
