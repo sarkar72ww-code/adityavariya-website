@@ -1,10 +1,17 @@
 # adityavariya.in
 
+**Live website: the `docs` folder.** Plain HTML and CSS published by GitHub Pages, with no server or database.
+Set the email and WhatsApp number at the top of `docs/contact.js`. Edit text directly in the `.html` files.
+
+Everything else here is the optional full version with client login and admin panel, which needs separate hosting.
+
+## Full version
+
 Website, private client area and admin panel for the Aditya Variya agency.
 Built with Next.js and PostgreSQL. There is no payment gateway, analytics, or automatic email.
 
-- [Management guide](docs/MANAGEMENT.md): daily use of the admin panel
-- [Launch and backup guide](docs/LAUNCH.md): hosting, domain, backups, recovery
+- [Management guide](guides/MANAGEMENT.md): daily use of the admin panel
+- [Launch and backup guide](guides/LAUNCH.md): hosting, domain, backups, recovery
 
 ## Run it on a computer
 
