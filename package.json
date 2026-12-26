@@ -13,7 +13,8 @@
     "db:migrate": "node --env-file-if-exists=.env scripts/migrate.mjs",
     "admin:create": "node --env-file-if-exists=.env scripts/create-admin.mjs",
     "admin:first": "node --env-file-if-exists=.env scripts/first-admin.mjs",
-    "test:e2e": "node --env-file-if-exists=.env tests/e2e.mjs"
+    "test:e2e": "node --env-file-if-exists=.env tests/e2e.mjs",
+    "build:simple": "esbuild simple-site/scene.js --bundle --minify --format=esm --target=es2022 --outfile=docs/scene.js"
   },
   "dependencies": {
     "@fontsource-variable/schibsted-grotesk": "^6.0.0",
@@ -23,11 +24,14 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@fontsource-variable/archivo": "^6.0.0",
     "@types/node": "^22.20.8",
     "@types/pg": "^8.23.1",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
     "playwright": "^1.63.0",
+    "three": "^0.188.0",
     "typescript": "^5.9.3"
   }
 }
