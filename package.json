@@ -14,7 +14,7 @@
     "admin:create": "node --env-file-if-exists=.env scripts/create-admin.mjs",
     "admin:first": "node --env-file-if-exists=.env scripts/first-admin.mjs",
     "test:e2e": "node --env-file-if-exists=.env tests/e2e.mjs",
-    "build:simple": "esbuild simple-site/scene.js --bundle --minify --format=esm --target=es2022 --outfile=docs/scene.js"
+    "build:simple": "node simple-site/build.mjs"
   },
   "dependencies": {
     "@fontsource-variable/schibsted-grotesk": "^6.0.0",
@@ -25,6 +25,7 @@
   },
   "devDependencies": {
     "@fontsource-variable/archivo": "^6.0.0",
+    "@fontsource/poppins": "^6.0.0",
     "@types/node": "^22.20.8",
     "@types/pg": "^8.23.1",
     "@types/react": "^19.3.4",

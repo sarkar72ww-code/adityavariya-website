@@ -2,7 +2,7 @@
 
 **Live website: the `docs` folder.** Plain HTML and CSS published by GitHub Pages, with no server or database.
 Set the email and WhatsApp number at the top of `docs/contact.js`. Edit text directly in the `.html` files.
-The 3D scenes are in `simple-site/scene.js`; after changing them run `npm install` and `npm run build:simple`.
+A newer design is previewed in `docs/preview`, built from `simple-site` with `npm install` and `npm run build:simple`.
 
 Everything else here is the optional full version with client login and admin panel, which needs separate hosting.
 
