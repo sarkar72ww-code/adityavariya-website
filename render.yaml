@@ -1,18 +1,11 @@
-# Render Blueprint: creates the website and its database together.
-databases:
-  - name: adityavariya-db
-    plan: basic-256mb
-    region: singapore
-    postgresMajorVersion: "16"
-    ipAllowList: [] # reachable only from the website until the founder allows an address
+# Free Render Blueprint. The database is a free Neon project; Render asks for the "sync: false" values once.
 services:
   - type: web
     name: adityavariya-website
     runtime: node
-    plan: starter
+    plan: free
     region: singapore
-    buildCommand: npm ci --include=dev && npm run build
-    preDeployCommand: npm run db:migrate
+    buildCommand: npm ci --include=dev && npm run build && npm run db:migrate && npm run admin:first
     startCommand: npm start
     healthCheckPath: /login
     envVars:
@@ -24,7 +17,11 @@ services:
         value: cf-connecting-ip
       - key: PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD
         value: "1"
+      - key: ADMIN_NAME
+        value: Aditya Variya
       - key: DATABASE_URL
-        fromDatabase:
-          name: adityavariya-db
-          property: connectionString
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false

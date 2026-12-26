@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "db:migrate": "node --env-file-if-exists=.env scripts/migrate.mjs",
     "admin:create": "node --env-file-if-exists=.env scripts/create-admin.mjs",
+    "admin:first": "node --env-file-if-exists=.env scripts/first-admin.mjs",
     "test:e2e": "node --env-file-if-exists=.env tests/e2e.mjs"
   },
   "dependencies": {

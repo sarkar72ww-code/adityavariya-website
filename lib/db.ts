@@ -6,11 +6,16 @@ pg.types.setTypeParser(1082, (v) => v);
 
 const g = globalThis as unknown as { pool?: pg.Pool };
 function pool() {
-  return (g.pool ??= new pg.Pool({
-    connectionString: process.env.DATABASE_URL,
-    max: 10,
-    ssl: process.env.DATABASE_SSL === "require" ? { rejectUnauthorized: true } : undefined,
-  }));
+  if (!g.pool) {
+    g.pool = new pg.Pool({
+      connectionString: process.env.DATABASE_URL,
+      max: 10,
+      ssl: process.env.DATABASE_SSL === "require" ? { rejectUnauthorized: true } : undefined,
+    });
+    // Databases that sleep (Neon) close idle connections. Without this listener that would stop the website.
+    g.pool.on("error", (e) => console.error("Idle database connection closed:", e.message));
+  }
+  return g.pool;
 }
 export type Row = Record<string, any>;
 export async function q(sql: string, args: unknown[] = []): Promise<Row[]> {

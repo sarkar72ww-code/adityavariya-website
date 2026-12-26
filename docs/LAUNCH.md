@@ -2,8 +2,19 @@
 
 You need a host that runs Node.js 22+, a PostgreSQL 16+ database, and access to the domain's DNS. Keep all accounts in the founder's own name, with two-step verification on.
 
-## Launch on Render (recommended)
-`render.yaml` sets up the website and database together, on paid plans. A free Render database expires after 30 days, so do not use one for real clients.
+## Launch for free (Neon + Render)
+The website sleeps after 15 minutes without visitors and then takes about a minute to open. Free plans have monthly limits; check them on each provider's site.
+
+1. At neon.com, create a project in the Singapore region with PostgreSQL 16. Copy its connection string. Treat it like a password.
+2. At render.com, choose **New > Blueprint**, then this repository and its branch. `render.yaml` is the free setup.
+3. When asked, paste the connection string as `DATABASE_URL`, and enter `ADMIN_EMAIL` and a new `ADMIN_PASSWORD` (12+ characters).
+4. After you have signed in once, delete `ADMIN_PASSWORD` from the website's **Environment** page.
+5. Test on the `.onrender.com` address, then add the domain (step 4 of the next section).
+
+Lost admin password on the free plan: set `ADMIN_EMAIL`, a new `ADMIN_PASSWORD` and `ADMIN_RESET=yes` in **Environment**, redeploy, sign in, then delete `ADMIN_PASSWORD` and `ADMIN_RESET`.
+
+## Launch on paid Render (no sleeping)
+Choose `render.paid.yaml` as the Blueprint path. It sets up the website and database together, on paid plans. A free Render database expires after 30 days, so do not use one for real clients.
 
 1. Sign up at render.com with the GitHub account that owns this repository and add a payment method.
 2. **New > Blueprint**, choose this repository and its branch, check the price shown, then apply.
