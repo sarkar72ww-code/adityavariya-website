@@ -1,7 +1,7 @@
-// Builds the simple website. Usage: node simple-site/build.mjs [output folder]   (default docs/preview)
+// Builds the simple website. Usage: node simple-site/build.mjs [output folder]   (default docs, the live website)
 import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
 import { buildSync } from "esbuild";
-const out = process.argv[2] || "docs/preview", preview = out.includes("preview"), here = (f) => new URL(f, import.meta.url), site = "https://adityavariya.in/";
+const out = process.argv[2] || "docs", preview = out.includes("preview"), here = (f) => new URL(f, import.meta.url), site = "https://adityavariya.in/";
 const v = Date.now().toString(36);
 
 const NAV = [["index", "Home"], ["about", "About us"], ["services", "Services"], ["results", "Results"], ["account-recovery", "Account recovery"], ["book", "Book"], ["login", "Client login"], ["contact", "Contact"]];
@@ -98,6 +98,7 @@ ${refund}${faq}${cta}${pattern("star", "#a45cff,#ff9838")}` },
 for (const [k, t, d, c] of [["privacy", "Privacy Policy", "How adityavariya.in handles your information.", "gem|#4ade80,#38bdf8"], ["terms", "Terms and Conditions", "Terms for using adityavariya.in and our services.", "spoke|#c084fc,#f9a8d4"], ["refund-policy", "Refund Policy", "50% service fee refund if the agreed growth target is not achieved within 90 days, subject to agreed terms.", "heart|#f97316,#facc15"]])
   PAGES[k] = { title: t, desc: d, body: `${head(t, "Last updated 26 December 2026")}<section class="band"><div class="wrap"><div class="sheet"><div class="prose">${readFileSync(here(`policies/${k}.html`), "utf8")}</div></div></div></section>${pattern(...c.split("|"))}` };
 
+PAGES["404"] = { title: "Page not found", desc: "This page does not exist.", body: `${head("Page not found", "This address does not exist. It may have moved.")}<section class="band"><div class="wrap"><p class="actions"><a class="btn" href="index.html">Go to the home page</a></p></div></section>${pattern("star", "#38bdf8,#ff9838")}` };
 for (const [k, p] of Object.entries(PAGES)) {
   const title = k === "index" ? p.title : `${p.title} | Aditya Variya`, url = site + (k === "index" ? "" : k + ".html"), e = (s) => s.replaceAll("&", "&amp;");
   writeFileSync(`${out}/${k}.html`, `<!DOCTYPE html>
@@ -107,7 +108,7 @@ for (const [k, p] of Object.entries(PAGES)) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${e(title)}</title>
 <meta name="description" content="${e(p.desc)}">
-${preview ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
+${k === "404" ? '<base href="/">\n<meta name="robots" content="noindex">' : preview ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
 <meta property="og:title" content="${e(title)}">
 <meta property="og:description" content="${e(p.desc)}">
 <meta property="og:type" content="website">
@@ -139,6 +140,7 @@ ${p.script ? `<script src="${p.script}?v=${v}"></script>\n` : ""}<script type="m
 </html>
 `);
 }
+if (!preview) writeFileSync(`${out}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.keys(PAGES).filter((k) => !["404", "login"].includes(k)).map((k) => `<url><loc>${site}${k === "index" ? "" : k + ".html"}</loc></url>`).join("\n")}\n</urlset>\n`);
 for (const f of ["site.css", "contact.js"]) copyFileSync(here(f), `${out}/${f}`);
 writeFileSync(`${out}/ui.js`, readFileSync(here("ui.js"), "utf8").replace("./scene.js", `./scene.js?v=${v}`));
 writeFileSync(`${out}/icon.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${G}<rect width="100" height="100" rx="26" fill="#0a1433"/>${AV}</svg>\n`);

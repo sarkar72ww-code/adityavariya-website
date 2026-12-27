@@ -71,4 +71,4 @@ if (go) {
 // 3D loads after the words are on screen. Older devices keep a simpler page.
 const webgl = (() => { try { return !!document.createElement("canvas").getContext("webgl2"); } catch { return false; } })();
 const plain = () => { document.documentElement.classList.add("no3d"); dispatchEvent(new Event("no3d")); };
-if (webgl) import("./scene.js?v=my5myjym").then((m) => m.start($("#space"))).catch(plain); else plain();
+if (webgl) import("./scene.js?v=my5nf7it").then((m) => m.start($("#space"))).catch(plain); else plain();

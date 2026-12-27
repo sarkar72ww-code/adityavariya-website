@@ -1,8 +1,8 @@
 # adityavariya.in
 
 **Live website: the `docs` folder.** Plain HTML and CSS published by GitHub Pages, with no server or database.
-Set the email and WhatsApp number at the top of `docs/contact.js`. Edit text directly in the `.html` files.
-A newer design is previewed in `docs/preview`, built from `simple-site` with `npm install` and `npm run build:simple`.
+The pages are generated from `simple-site`. Edit text in `simple-site/build.mjs`, set the email and WhatsApp number at the top of `simple-site/contact.js`, then run `npm install` and `npm run build:simple`.
+The domain adityavariya.in is set by `docs/CNAME`. Do not delete that file.
 
 Everything else here is the optional full version with client login and admin panel, which needs separate hosting.
 
