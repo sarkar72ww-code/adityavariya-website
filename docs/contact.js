@@ -1,19 +1,36 @@
-// Fill these in to turn on the contact form.
-const EMAIL = "";     // for example "hello@adityavariya.in"
-const WHATSAPP = "";  // country code and number, digits only, for example "91XXXXXXXXXX"
+// Booking form: requests are delivered by email through FormSubmit.
+const TO = atob("c2Fya2FyNzJ3d0BnbWFpbC5jb20=");
 
-const $ = (id) => document.getElementById(id), form = $("book");
-if (EMAIL || WHATSAPP) {
-  $("soon").hidden = true;
-  if (form) { form.firstElementChild.disabled = false; $("off").hidden = true; $("wa").hidden = !WHATSAPP; $("mail").hidden = !EMAIL; }
-  const link = (href, text) => { const a = document.createElement("a"); a.className = "btn"; a.href = href; a.textContent = text; $("direct").append(a); };
-  if ($("direct")) { if (WHATSAPP) link("https://wa.me/" + WHATSAPP, "Chat on WhatsApp"); if (EMAIL) link("mailto:" + EMAIL, EMAIL); }
+const $ = (id) => document.getElementById(id), form = $("book"), soon = $("soon");
+if (soon) {
+  if (form) soon.hidden = true;
+  else soon.innerHTML = 'Send us a message with the <a href="book.html">booking form</a>.';
 }
-if (form) $("zone").value = Intl.DateTimeFormat().resolvedOptions().timeZone;
-if (form) form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const text = ["Hello Aditya, I would like to book a consultation.", "", "Name: " + $("name").value, "Email: " + $("email").value, "Service: " + $("service").value,
-    "Preferred time: " + ($("when").value || "Flexible") + " (my time zone: " + $("zone").value + ")", "", $("message").value].join("\n");
-  const by = e.submitter ? e.submitter.value : WHATSAPP ? "wa" : "mail";
-  location.href = by === "wa" ? "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text) : "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Consultation request") + "&body=" + encodeURIComponent(text);
-});
+if (form) {
+  form.firstElementChild.disabled = false;
+  $("zone").value = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const note = document.createElement("p");
+  note.setAttribute("role", "status");
+  form.append(note);
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const button = $("off");
+    button.disabled = true;
+    note.textContent = "Sending\u2026";
+    try {
+      const reply = await fetch("https://formsubmit.co/ajax/" + TO, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ _subject: "New consultation booking", Name: $("name").value, email: $("email").value,
+          Service: $("service").value, "Preferred time": $("when").value || "Flexible", "Time zone": $("zone").value, Message: $("message").value })
+      });
+      const data = await reply.json();
+      if (String(data.success) !== "true") throw new Error(data.message);
+      form.reset();
+      note.textContent = "Thank you. Your request has been sent.";
+    } catch {
+      note.textContent = "We could not send your request. Please try again later.";
+    }
+    button.disabled = false;
+  });
+}
