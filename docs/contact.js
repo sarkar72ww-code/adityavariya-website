@@ -8,6 +8,7 @@ if (soon) {
 }
 if (form) {
   form.firstElementChild.disabled = false;
+  $("date").min = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date());
   $("zone").value = Intl.DateTimeFormat().resolvedOptions().timeZone;
   const note = document.createElement("p");
   note.setAttribute("role", "status");
@@ -22,7 +23,7 @@ if (form) {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({ _subject: "New consultation booking", Name: $("name").value, email: $("email").value,
-          Service: $("service").value, "Preferred time": $("when").value || "Flexible", "Time zone": $("zone").value, Message: $("message").value })
+          Service: $("service").value, "Preferred date": $("date").value, "Preferred time (California)": $("time").value, "Time zone": $("zone").value, Message: $("message").value })
       });
       const data = await reply.json();
       if (String(data.success) !== "true") throw new Error(data.message);
