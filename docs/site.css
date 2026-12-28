@@ -85,3 +85,7 @@ main{transform-origin:50% 45vh;animation:1.1s cubic-bezier(.2,.8,.2,1) backwards
 .on-refund-policy main{animation-name:in-refund}@keyframes in-refund{from{opacity:0;transform:perspective(1200px) translateZ(500px)}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
 @media(min-width:861px){@supports(animation-timeline:view()){.wrap:has(>.roll),.band:has(>.roll){perspective:1300px}.roll{animation:roll linear both;animation-timeline:view()}@keyframes roll{0%{rotate:1 0 0 -38deg;translate:0 50px -140px}30%,72%{rotate:1 0 0 0deg;translate:0 0 0}100%{rotate:1 0 0 36deg;translate:0 0 -140px}}}}}
+
+.spin{display:block;width:min(70vw,300px);margin:56px auto;overflow:visible;filter:drop-shadow(0 0 8px #7c9cff99)}
+.spin .a{animation:spinturn 16s linear infinite}.spin .b{animation:spinturn 9s linear infinite reverse}@keyframes spinturn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin g{animation:none!important}}
