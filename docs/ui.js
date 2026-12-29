@@ -71,4 +71,47 @@ if (go) {
 // 3D loads after the words are on screen. Older devices keep a simpler page.
 const webgl = (() => { try { return !!document.createElement("canvas").getContext("webgl2"); } catch { return false; } })();
 const plain = () => { document.documentElement.classList.add("no3d"); dispatchEvent(new Event("no3d")); };
-if (webgl) import("./scene.js?v=my5nf7it").then((m) => m.start($("#space"))).catch(plain); else plain();
+if (webgl) import("./scene.js?v=20261231b").then((m) => m.start($("#space"))).catch(plain); else plain();
+
+;(()=>{if(matchMedia("(prefers-reduced-motion:reduce)").matches||document.getElementById("fx2050"))return;
+const c=document.createElement("canvas");c.id="fx2050";c.setAttribute("aria-hidden","true");document.body.append(c);const g=c.getContext("2d");let W,H,last=0;
+const stars=Array.from({length:70},()=>({x:Math.random()*2-1,y:Math.random()*2-1,z:Math.random()}));
+const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight};size();addEventListener("resize",size);
+const taps=[];addEventListener("pointerdown",e=>taps.push({x:e.clientX,y:e.clientY,t:performance.now()}),{passive:true});
+const draw=ms=>{requestAnimationFrame(draw);if(document.hidden||ms-last<33)return;last=ms;const t=ms/1000;g.clearRect(0,0,W,H);
+for(const s of stars){const o=s.z;s.z-=.006;if(s.z<=.05){s.z=1;s.x=Math.random()*2-1;s.y=Math.random()*2-1;continue}const P=z=>[W/2+s.x/z*W*.3,H/2+s.y/z*H*.3];const a=P(o),b=P(s.z);g.strokeStyle=`hsla(${190+s.x*60},100%,75%,${(1-s.z)*.55})`;g.lineWidth=(1-s.z)*1.8;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()}
+const h=H*.8,f=H-h;g.lineWidth=1;for(let i=0;i<9;i++){const p=((i+t*.6)%9)/9,y=h+f*p*p;g.strokeStyle=`rgba(80,200,255,${p*.3})`;g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+g.strokeStyle="rgba(150,110,255,.16)";for(let i=-8;i<=8;i++){g.beginPath();g.moveTo(W/2+i*W*.04,h);g.lineTo(W/2+i*W*.28,H);g.stroke()}
+for(let i=taps.length-1;i>=0;i--){const q=taps[i],p=(ms-q.t)/600;if(p>1){taps.splice(i,1);continue}for(const r of[1,.6]){g.strokeStyle=`rgba(120,230,255,${1-p})`;g.lineWidth=2;g.beginPath();g.arc(q.x,q.y,Math.max(0,p*70*r),0,7);g.stroke()}}};
+requestAnimationFrame(draw)})();
+
+;(()=>{const box=document.querySelector(".planner"),chart=document.querySelector(".chart");if(!box||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+const [a,b]=box.querySelectorAll("input[type=range]");if(!a||!b)return;let hold=0,seen=new Set(),t=0,prev=0;
+const stop=()=>{hold=performance.now()+6000};for(const el of[box,chart])if(el)for(const ev of["pointerdown","pointermove","pointerup","keydown","input"])el.addEventListener(ev,e=>{if(e.isTrusted)stop()},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target)));io.observe(box);if(chart)io.observe(chart);
+const set=(el,f)=>{const lo=+el.min,hi=+el.max,s=+el.step||1;el.value=lo+Math.round((hi-lo)*f/s)*s;el.dispatchEvent(new Event("input",{bubbles:true}))};
+const run=ms=>{requestAnimationFrame(run);if(ms-prev<90)return;const d=Math.min(.2,(ms-prev)/1000);prev=ms;if(document.hidden||!seen.size||ms<hold)return;t+=d;
+set(a,.5+.45*Math.sin(t*.7));set(b,.4+.35*Math.sin(t*.43+2))};requestAnimationFrame(run)})();
+
+;(()=>{const olds=[...document.querySelectorAll("svg.spin,svg.avsky")];if(!olds.length)return;const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const T=Math.PI*2,C=Math.cos,S=Math.sin,L=(n,f)=>Array.from({length:n},(_,i)=>u=>f(u,i,n));
+const D={
+index:[190,L(3,(u,i)=>{const a=u*T,w=i*.09,r=.68+(.28+w)*C(3*a);return[r*C(2*a),(.3+w)*S(3*a)*1.4,r*S(2*a)]})],
+about:[165,[...L(2,(u,i)=>{const a=u*T*2.5+i*Math.PI;return[.55*C(a),u*2.2-1.1,.55*S(a)]}),...L(16,(u,i)=>{const v=i/15,a=v*T*2.5,k=u*2-1;return[.55*C(a)*k,v*2.2-1.1,.55*S(a)*k]})]],
+services:[35,L(6,(u,i)=>{const a=u*T,r=1.1-i*.16,x=r*C(a),y=r*S(a),k=i*.55;return i%2?[x,y*C(k),y*S(k)]:[x*C(k),y,x*S(k)]})],
+results:[140,L(5,(u,i)=>{const a=u*T*2+i*T/5,r=.12+u*.95;return[r*C(a),1.1-u*2.2,r*S(a)]})],
+"account-recovery":[215,[...L(9,(u,i)=>{const b=(i+1)/10*Math.PI,a=u*T;return[S(b)*C(a),C(b),S(b)*S(a)]}),...L(8,(u,i)=>{const a=i/8*Math.PI,b=u*T;return[S(b)*C(a),C(b),S(b)*S(a)]})]],
+book:[42,L(18,(u,i)=>{const a=i/18*T,b=a+2.3;return[(1-u)*.85*C(a)+u*.85*C(b),u*2.2-1.1,(1-u)*.85*S(a)+u*.85*S(b)]})],
+login:[280,L(9,(u,i)=>{const a=u*T,s=(i/8-.5)*.7,r=.9+s*C(a/2);return[r*C(a),s*S(a/2)*1.6,r*S(a)]})],
+contact:[175,L(12,(u,i)=>{const z=i/11*2-1,x=u*2-1;return[x,.28*S(Math.hypot(x,z)*9-performance.now()/300),z]})],
+privacy:[120,L(14,(u,i)=>{const a=u*T,k=i/14*T,r=.75+.35*C(a);return[r*C(k),.35*S(a),r*S(k)]})],
+terms:[320,L(7,(u,i)=>{const a=u*T,s=1.15-i*.14,p=[C(a),S(a)],m=Math.max(Math.abs(p[0]),Math.abs(p[1])),q=i*.35;const x=p[0]/m*s*.8,y=p[1]/m*s*.8;return[x*C(q)-y*S(q),x*S(q)+y*C(q),(i-3)*.22]})],
+"refund-policy":[12,L(7,(u,i)=>{const a=u*T,d=1+S(a)**2,s=1.2-i*.05;return[s*C(a)/d,s*S(a)*C(a)/d+(i-3)*.07*C(a),.5*S(a)+(i-3)*.06]})]};
+const page=(document.body.className.match(/on-([a-z0-9-]+)/)||[])[1],[hue,lines]=D[page]||D.index;
+const list=olds.map(s=>{const c=document.createElement("canvas");c.className="y2222";c.width=c.height=600;c.setAttribute("aria-hidden","true");s.after(c);return c});
+const draw=(c,t)=>{const g=c.getContext("2d");g.clearRect(0,0,600,600);g.globalCompositeOperation="lighter";const ry=t*.5,rx=.45+.2*S(t*.3);
+const P=p=>{const x=p[0]*C(ry)-p[2]*S(ry),z=p[0]*S(ry)+p[2]*C(ry),y=p[1]*C(rx)-z*S(rx),d=p[1]*S(rx)+z*C(rx),k=3.6/(3.6-d);return[300+x*k*205,300+y*k*205,k]};
+lines.forEach((f,i)=>{const pts=[];for(let j=0;j<=90;j++)pts.push(P(f(j/90)));const h=hue+i*(70/lines.length);
+for(const[w,a]of[[9,.1],[2,.85]]){g.strokeStyle=`hsla(${h},100%,65%,${a})`;g.lineWidth=w;g.beginPath();pts.forEach((p,j)=>j?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke()}
+const q=P(f((t*.18+i*.137)%1));g.fillStyle="#fff";g.shadowColor=`hsl(${h},100%,65%)`;g.shadowBlur=22;g.beginPath();g.arc(q[0],q[1],5*q[2],0,7);g.fill();g.shadowBlur=0})};
+let last=0;const frame=ms=>{if(!still)requestAnimationFrame(frame);if(document.hidden||(!still&&ms-last<33))return;last=ms;for(const c of list){const r=c.getBoundingClientRect();if(still||r.bottom>0&&r.top<innerHeight)draw(c,ms/1000)}};requestAnimationFrame(frame)})();

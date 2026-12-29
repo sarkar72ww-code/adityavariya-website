@@ -89,3 +89,39 @@ main{transform-origin:50% 45vh;animation:1.1s cubic-bezier(.2,.8,.2,1) backwards
 .spin{display:block;width:min(70vw,300px);margin:56px auto;overflow:visible;filter:drop-shadow(0 0 8px #7c9cff99)}
 .spin .a{animation:spinturn 16s linear infinite}.spin .b{animation:spinturn 9s linear infinite reverse}@keyframes spinturn{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.spin g{animation:none!important}}
+
+.menu{font-size:0;width:48px;height:48px;min-height:48px;padding:0;border-radius:15px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#2f7bff,#0a1a4a);border:1px solid #7db8ff;box-shadow:0 5px 0 #07102f,0 9px 18px #2f7bff77;transition:transform .2s,box-shadow .2s}
+.menu::before{content:"\2630";font-size:23px;line-height:1}.menu[aria-expanded="true"]::before{content:"\2715"}
+.menu:active{transform:translateY(4px);box-shadow:0 1px 0 #07102f}
+.nav a{animation:navin .45s both}@keyframes navin{from{opacity:0;transform:perspective(500px) rotateX(-55deg)}}
+.nav a:nth-child(2){animation-delay:.04s}.nav a:nth-child(3){animation-delay:.08s}.nav a:nth-child(4){animation-delay:.12s}.nav a:nth-child(n+5){animation-delay:.16s}
+.journey{max-width:560px;margin:auto;perspective:900px}.days{text-align:center;padding:22px;border-radius:24px;border:1px solid #3d6bff;background:linear-gradient(145deg,#0b1b45,#050b1f);box-shadow:0 16px 30px #0008;transform:rotateX(8deg)}
+.days b{display:block;font-size:56px;color:#7db8ff}
+.journey ol{list-style:none;margin:28px 0 0 8px;padding:0 0 0 22px;border-left:2px solid #3d6bff}.journey li{position:relative;margin:0 0 18px;padding:14px 18px;border-radius:16px;background:#0b1b45;box-shadow:6px 8px 0 #050b1f;animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+.journey li::before{content:"";position:absolute;left:-30px;top:22px;width:14px;height:14px;border-radius:50%;background:#63d4ff;box-shadow:0 0 12px #63d4ff}
+@keyframes rise{from{opacity:0;transform:rotateY(-25deg) translateX(24px)}}
+@media(prefers-reduced-motion:reduce){.nav a,.journey li{animation:none}}
+
+
+
+@media(max-width:600px){.chart{height:270px;margin-top:-6px}}
+
+#fx2050{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;mix-blend-mode:screen}
+h1,h2{animation:holo2050 5s ease-in-out infinite alternate}@keyframes holo2050{from{filter:drop-shadow(-2px 0 6px #22e6ff77)}to{filter:drop-shadow(2px 0 10px #b45cff99)}}
+.btn{position:relative;overflow:hidden;box-shadow:0 0 16px #38c8ff77}.btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(100deg,transparent,#7fe9ff99,transparent);transform:translateX(-140%);animation:beam2050 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes beam2050{60%,100%{transform:translateX(360%)}}
+form,.dbars,.dcards div,.journey li{animation-duration:7s;outline:1px solid #38c8ff55;outline-offset:4px}
+form{box-shadow:0 0 30px #2f8bff44,inset 0 0 24px #2f8bff22}
+@media(prefers-reduced-motion:reduce){h1,h2,.btn::after{animation:none}}
+
+.planner{animation:bob 4s ease-in-out infinite}.chart{animation:bobg 3s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -8px}}@keyframes bobg{50%{translate:0 -20px}}
+.planner:active,.planner:focus-within{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.planner,.chart{animation:none}}
+
+.planner:focus-within{animation-play-state:running}
+.chart::after{content:"";position:absolute;left:4%;right:4%;bottom:-6px;height:44%;border-radius:50%;pointer-events:none;mix-blend-mode:screen;background:repeating-radial-gradient(closest-side,transparent 0 13px,#63d4ff66 14px 15px),conic-gradient(from var(--spin,0deg),#22e6ff00,#22e6ff88,#b45cff00,#ff6fd888,#22e6ff00);-webkit-mask:radial-gradient(closest-side,#000 70%,transparent);mask:radial-gradient(closest-side,#000 70%,transparent);animation:spin2076 5s linear infinite}
+@property --spin{syntax:"<angle>";inherits:false;initial-value:0deg}@keyframes spin2076{to{--spin:360deg}}
+@media(prefers-reduced-motion:reduce){.chart::after{animation:none}}
+
+svg.spin,svg.avsky{display:none!important}.y2222{display:block;width:min(92vw,380px);aspect-ratio:1;margin:20px auto 36px}
