@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Book a consultation | Aditya Variya</title>
-<meta name="description" content="Request a private social media consultation in your own time zone, confirmed personally by the founder.">
+<meta name="description" content="Book a private 30 minute social media consultation with the founder in your own time zone.">
 <link rel="canonical" href="https://adityavariya.in/book.html">
 <meta property="og:title" content="Book a consultation | Aditya Variya">
-<meta property="og:description" content="Request a private social media consultation in your own time zone, confirmed personally by the founder.">
+<meta property="og:description" content="Book a private 30 minute social media consultation with the founder in your own time zone.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://adityavariya.in/book.html">
 <meta property="og:image" content="https://adityavariya.in/og.png">
@@ -17,6 +17,72 @@
 <link rel="preload" href="poppins-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css?v=20261231e">
 <script>document.documentElement.classList.add("js")</script>
+<style>
+.on-book .page .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:32px;align-items:center}
+.on-book .page .wrap>h1,.on-book .page .wrap>p{grid-column:1}
+.b3d{grid-column:2;grid-row:1/span 2;height:300px;perspective:900px;display:grid;place-items:center;pointer-events:none}
+.b3d .stage{position:relative;width:170px;height:170px;perspective:900px;animation:b3float 5s ease-in-out infinite}
+.b3d .cal{position:absolute;inset:0;transform-style:preserve-3d;animation:b3turn 9s ease-in-out infinite}
+.b3d .face{position:absolute;inset:0;border-radius:26px;background:linear-gradient(145deg,#1d3a8f,#4b1f8f);border:1px solid #9db4ff66;transform:translateZ(var(--z));backface-visibility:hidden}
+.b3d .front{--z:18px;background:#fff;box-shadow:0 0 50px #6d8dff88;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:54px 18px 18px}
+.b3d .front::before{content:"30 MIN";position:absolute;inset:0 0 auto;height:40px;border-radius:25px 25px 0 0;background:linear-gradient(90deg,#1f6fff,#a45cff);color:#fff;font:700 16px/40px Poppins,system-ui,sans-serif;text-align:center;letter-spacing:2px}
+.b3d .front i{border-radius:6px;background:#dbe4ff}
+.b3d .front i:nth-child(7){background:#ff5aa5;animation:b3pick 1.8s ease-in-out infinite}
+.b3d .ring{position:absolute;left:-40px;top:-40px;width:250px;height:250px;border-radius:50%;border:2px solid #38c8ff88;transform:rotateX(76deg);animation:b3spin 7s linear infinite}
+.b3d .ring.two{border-color:#ff5aa577;transform:rotateX(64deg) rotateY(28deg);animation:b3spin2 11s linear infinite}
+.b3d .ring::after{content:"";position:absolute;top:-7px;left:50%;width:14px;height:14px;border-radius:50%;background:#7fe9ff;box-shadow:0 0 16px #7fe9ff}
+.on-book .sheet{position:relative}
+.on-book .sheet::before{content:"";position:absolute;inset:-2px;border-radius:30px;padding:2px;background:conic-gradient(from var(--b3a,0deg),#1f6fff,#a45cff,#ff5aa5,#38c8ff,#1f6fff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:b3border 6s linear infinite;pointer-events:none}
+@property --b3a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes b3border{to{--b3a:360deg}}
+@keyframes b3float{50%{transform:translateY(-16px)}}
+@keyframes b3turn{0%,100%{transform:rotateX(10deg) rotateY(-32deg)}50%{transform:rotateX(-8deg) rotateY(32deg)}}
+@keyframes b3spin{to{transform:rotateX(76deg) rotateZ(360deg)}}
+@keyframes b3spin2{to{transform:rotateX(64deg) rotateY(28deg) rotateZ(-360deg)}}
+@keyframes b3pick{50%{transform:scale(1.25)}}
+@media(max-width:800px){.on-book .page .wrap{display:block}.b3d{height:230px;transform:scale(.8);margin-top:16px}}
+@media(prefers-reduced-motion:reduce){.b3d *,.on-book .sheet::before{animation:none!important}.b3d .cal{transform:rotateX(8deg) rotateY(-22deg)}}
+</style>
+<style>
+.on-book .sheet{padding:0!important;overflow:hidden}
+.bk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.bk-info{padding:36px 30px;background:linear-gradient(160deg,#12287a,#3b1a7a 55%,#6b1d63)}
+.bk-av{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#5cd0ff,#a45cff);color:#fff;font:800 24px Poppins,system-ui,sans-serif;box-shadow:0 0 0 6px #ffffff1f,0 0 34px #7fe9ff77}
+.bk-info h2{margin:20px 0 4px;font-size:27px;color:#fff}.bk-info p{margin:0;color:#d5ddff;font-size:15px}
+.bk-info ol{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px;color:#fff;font-size:15px}
+.bk-info li{display:flex;gap:12px;align-items:center}
+.bk-info li b{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:#ffffff22;border:1px solid #ffffff55}
+.bk-pick{padding:30px clamp(14px,3vw,32px);min-width:0;perspective:1000px}
+.bk-bar{display:flex;align-items:center;justify-content:space-between;color:#fff;font:600 20px Poppins,system-ui,sans-serif}
+.bk-bar button{width:42px;height:42px;border-radius:14px;border:1px solid #6d8dff66;background:#14215299;color:#fff;font-size:22px;cursor:pointer}
+.bk-bar button:disabled{opacity:.3;cursor:default}
+.bk-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin-top:18px;text-align:center}
+.bk-grid span{color:#8fa3da;font-size:12px;font-weight:600}
+.bk-grid button{aspect-ratio:1;padding:0;border-radius:12px;border:1px solid #6d8dff44;background:linear-gradient(160deg,#1a2a66,#101a45);color:#fff;font:600 15px Poppins,system-ui,sans-serif;box-shadow:0 4px 0 #060b22;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.bk-grid button:hover:enabled{transform:translateY(-4px) scale(1.08);box-shadow:0 10px 22px #38c8ff66}
+.bk-grid button:disabled{opacity:.25;box-shadow:none;cursor:default}
+.bk-grid button[aria-pressed=true]{background:linear-gradient(135deg,#1f6fff,#a45cff,#ff5aa5);border-color:#fff;transform:translateY(-3px) scale(1.08);box-shadow:0 0 24px #ff5aa5aa}
+.bk-go{display:flex;width:100%;box-sizing:border-box;margin-top:24px;white-space:normal;text-align:center;background:linear-gradient(90deg,#1f6fff,#8b4dff)!important;color:#fff!important}
+.bk-pick .hint{margin-top:14px;text-align:center}
+@media(max-width:760px){.bk{grid-template-columns:minmax(0,1fr)}.bk-info{padding:26px 20px}.bk-grid{gap:5px}}
+</style>
+<style>
+.on-book .sheet{transform-style:preserve-3d;transition:transform .25s ease-out}
+.bk-av{animation:bk-coin 5s ease-in-out infinite}
+.bk-info li{animation:bk-slide .8s cubic-bezier(.2,.8,.2,1) both}
+.bk-info li:nth-child(1){animation-delay:.3s}.bk-info li:nth-child(2){animation-delay:.5s}.bk-info li:nth-child(3){animation-delay:.7s}
+.bk-grid{perspective:700px}
+.bk-grid button{animation:bk-flip .6s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*22ms)}
+.bk-grid button[aria-pressed=true]{animation:bk-pop .7s ease,bk-glow 1.6s ease-in-out .7s infinite}
+.bk-go{animation:bk-lift 2.6s ease-in-out infinite}
+@keyframes bk-coin{0%,60%{transform:rotateY(0)}85%,100%{transform:rotateY(360deg)}}
+@keyframes bk-slide{from{opacity:0;transform:perspective(600px) translateX(-40px) rotateY(50deg)}}
+@keyframes bk-flip{from{opacity:0;transform:rotateX(-100deg) translateZ(-30px)}}
+@keyframes bk-pop{0%{transform:rotateY(0)}100%{transform:rotateY(360deg) translateY(-3px) scale(1.08)}}
+@keyframes bk-glow{0%,100%{box-shadow:0 0 14px #ff5aa588}50%{box-shadow:0 0 32px #ff5aa5,0 0 0 5px #a45cff44}}
+@keyframes bk-lift{50%{translate:0 -5px}}
+@media(prefers-reduced-motion:reduce){.bk *{animation:none!important}.on-book .sheet{transform:none!important}}
+</style>
 </head>
 <body class="on-book">
 <a class="skip" href="#main">Skip to content</a>
@@ -26,19 +92,37 @@
 <nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="about.html">About us</a><a href="services.html">Services</a><a href="results.html">Results</a><a href="account-recovery.html">Account recovery</a><a href="book.html" aria-current="page">Booking</a><a href="login.html">Client login</a><a href="contact.html">Contact</a></nav></div></header>
 <div class="ca"><svg class="alarm" data-dial="America/Los_Angeles" data-y="55" viewBox="0 0 100 100" aria-hidden="true"><g class="bells" fill="none" stroke="#2f8cff" stroke-width="7" stroke-linecap="round"><path d="M14 30A16 16 0 0 1 32 12M86 30A16 16 0 0 0 68 12M28 85l-8 9M72 85l8 9"/></g><circle cx="50" cy="55" r="36" fill="#070d22" stroke="#a24bff" stroke-width="6"/><g stroke-linecap="round"><line class="h" x1="50" y1="55" x2="50" y2="38" stroke-width="7"/><line class="m" x1="50" y1="55" x2="50" y2="29" stroke-width="5"/><line class="s" x1="50" y1="55" x2="50" y2="27" stroke-width="2.5"/></g><circle cx="50" cy="55" r="4" fill="#ff9a1f"/></svg><span>California time: <b data-zone="America/Los_Angeles" data-long="1"></b></span></div>
 <div class="clocks" role="group" aria-label="Time around the world"><div><svg class="dial" data-dial="America/New_York" data-y="50" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" stroke-width="7"/><g stroke-linecap="round"><line class="h" x1="50" y1="50" x2="50" y2="29" stroke-width="7"/><line class="m" x1="50" y1="50" x2="50" y2="18" stroke-width="5"/><line class="s" x1="50" y1="50" x2="50" y2="16" stroke-width="2.5"/></g></svg><span>New York<b data-zone="America/New_York" data-sec="1"></b></span></div><div><svg class="dial" data-dial="Europe/London" data-y="50" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" stroke-width="7"/><g stroke-linecap="round"><line class="h" x1="50" y1="50" x2="50" y2="29" stroke-width="7"/><line class="m" x1="50" y1="50" x2="50" y2="18" stroke-width="5"/><line class="s" x1="50" y1="50" x2="50" y2="16" stroke-width="2.5"/></g></svg><span>London<b data-zone="Europe/London" data-sec="1"></b></span></div><div><svg class="dial" data-dial="Asia/Dubai" data-y="50" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" stroke-width="7"/><g stroke-linecap="round"><line class="h" x1="50" y1="50" x2="50" y2="29" stroke-width="7"/><line class="m" x1="50" y1="50" x2="50" y2="18" stroke-width="5"/><line class="s" x1="50" y1="50" x2="50" y2="16" stroke-width="2.5"/></g></svg><span>Dubai<b data-zone="Asia/Dubai" data-sec="1"></b></span></div><div><svg class="dial" data-dial="Asia/Kolkata" data-y="50" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" stroke-width="7"/><g stroke-linecap="round"><line class="h" x1="50" y1="50" x2="50" y2="29" stroke-width="7"/><line class="m" x1="50" y1="50" x2="50" y2="18" stroke-width="5"/><line class="s" x1="50" y1="50" x2="50" y2="16" stroke-width="2.5"/></g></svg><span>India<b data-zone="Asia/Kolkata" data-sec="1"></b></span></div></div>
-<div class="view"><main id="main"><section class="band page"><div class="wrap"><h1 class="flow">Book a private consultation</h1><p class="lead">Tell us what you want to grow. We work on California time (Pacific Time) and will suggest a slot that suits your time zone. Nothing is charged on this website.</p></div></section><section class="band"><div class="wrap"><div class="sheet" style="max-width:800px"><p id="soon" class="note info">Booking is not open yet. Please check back soon.</p>
-<form id="book" class="form" novalidate><fieldset disabled><div class="row"><label>Name<input id="name" autocomplete="name" required maxlength="100"></label><label>Email<input id="email" type="email" autocomplete="email" required maxlength="150"></label></div>
-<div class="row"><label>Service<select id="service" required><option value="">Choose one</option><option>Social Media Growth</option><option>Digital Marketing</option><option>Content Growth</option><option>YouTube Channel Growth</option><option>Instagram Growth</option><option>Facebook Growth</option><option>Social Media Consultation</option><option>Disabled Account Recovery Assistance</option><option>Not sure yet</option></select></label><label>Time zone<select id="zone" required><option value="America/Los_Angeles">California</option><option value="Europe/London">London</option><option value="Asia/Dubai">Dubai</option><option value="America/New_York">New York</option><option value="Asia/Kolkata">India</option></select></label></div>
-<div class="row"><label>Preferred date<input id="date" type="date" required></label><label>Preferred time<select id="time" required><option value="">Choose a date first</option></select></label></div><label>How can we help?<textarea id="message" rows="5" required maxlength="1500"></textarea></label>
-<div class="actions"><button class="btn blue" id="off">Send request</button><button class="btn blue" id="wa" value="wa" hidden>Send on WhatsApp</button><button class="btn" id="mail" value="mail" hidden>Send by email</button></div><input name="_honey" id="trap" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"></fieldset>
-<p class="hint">Your request is emailed to us through the FormSubmit service. See the <a href="privacy.html">Privacy Policy</a>.</p></form></div></div></section><svg class="spin" viewBox="-100 -100 200 200" aria-hidden="true" fill="none" stroke-width="2"><g class="a"><g transform="rotate(0.0)" stroke="#fbbf24"><rect x="-22" y="-92" width="44" height="44" rx="8" transform="rotate(45 0 -70)"/></g><g transform="rotate(45.0)" stroke="#fbbf24"><rect x="-22" y="-92" width="44" height="44" rx="8" transform="rotate(45 0 -70)"/></g><g transform="rotate(90.0)" stroke="#fbbf24"><rect x="-22" y="-92" width="44" height="44" rx="8" transform="rotate(45 0 -70)"/></g><g transform="rotate(135.0)" stroke="#fbbf24"><rect x="-22" y="-92" width="44" height="44" rx="8" transform="rotate(45 0 -70)"/></g><g transform="rotate(180.0)" stroke="#fbbf24"><rect x="-22" y="-92" width="44" height="44" rx="8" transform="rotate(45 0 -70)"/></g><g transform="rotate(225.0)" stroke="#fbbf24"><rect x="-22" y="-92" width="44" height="44" rx="8" transform="rotate(45 0 -70)"/></g><g transform="rotate(270.0)" stroke="#fbbf24"><rect x="-22" y="-92" width="44" height="44" rx="8" transform="rotate(45 0 -70)"/></g><g transform="rotate(315.0)" stroke="#fbbf24"><rect x="-22" y="-92" width="44" height="44" rx="8" transform="rotate(45 0 -70)"/></g></g><g class="b"><g transform="scale(.55)" stroke-width="4"><g transform="rotate(0.0)" stroke="#fff"><rect x="-22" y="-92" width="44" height="44" rx="8" transform="rotate(45 0 -70)"/></g><g transform="rotate(45.0)" stroke="#fff"><rect x="-22" y="-92" width="44" height="44" rx="8" transform="rotate(45 0 -70)"/></g><g transform="rotate(90.0)" stroke="#fff"><rect x="-22" y="-92" width="44" height="44" rx="8" transform="rotate(45 0 -70)"/></g><g transform="rotate(135.0)" stroke="#fff"><rect x="-22" y="-92" width="44" height="44" rx="8" transform="rotate(45 0 -70)"/></g><g transform="rotate(180.0)" stroke="#fff"><rect x="-22" y="-92" width="44" height="44" rx="8" transform="rotate(45 0 -70)"/></g><g transform="rotate(225.0)" stroke="#fff"><rect x="-22" y="-92" width="44" height="44" rx="8" transform="rotate(45 0 -70)"/></g><g transform="rotate(270.0)" stroke="#fff"><rect x="-22" y="-92" width="44" height="44" rx="8" transform="rotate(45 0 -70)"/></g><g transform="rotate(315.0)" stroke="#fff"><rect x="-22" y="-92" width="44" height="44" rx="8" transform="rotate(45 0 -70)"/></g></g></g></svg>
+<div class="view"><main id="main"><section class="band page"><div class="wrap"><h1 class="flow">Book a private consultation</h1><p class="lead">Tell us what you want to grow. We work on California time (Pacific Time). Pick a 30 minute slot below in your own time zone. Nothing is charged on this website.</p><div class="b3d" aria-hidden="true"><div class="stage"><div class="ring"></div><div class="ring two"></div><div class="cal"><div class="face" style="--z:-18px"></div><div class="face" style="--z:-9px"></div><div class="face" style="--z:0px"></div><div class="face" style="--z:9px"></div><div class="face front"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></div></div></section><section class="band"><div class="wrap"><div class="sheet" style="max-width:900px"><div class="bk"><div class="bk-info"><span class="bk-av" aria-hidden="true">AV</span><h2>Aditya Variya</h2><p>Founder · Private social media consultation · 30 minutes</p><ol><li><b>1</b>Pick a date</li><li><b>2</b>Choose a time on Calendly</li><li><b>3</b>Enter your details</li></ol></div>
+<div class="bk-pick"><div id="bk-cal" hidden><div class="bk-bar"><button type="button" id="bk-prev" aria-label="Previous month">‹</button><span id="bk-month" aria-live="polite"></span><button type="button" id="bk-next" aria-label="Next month">›</button></div><div class="bk-grid" id="bk-grid"></div></div>
+<a class="btn bk-go" id="bk-go" href="https://calendly.com/adityavariya6/30min" target="_blank" rel="noopener">See available times</a>
+<p class="hint">Times open on Calendly in a new tab. See the <a href="privacy.html">Privacy Policy</a>.</p></div></div></div></div></section><svg class="spin" viewBox="-100 -100 200 200" aria-hidden="true" fill="none" stroke-width="2"><g class="a"><g transform="rotate(0.0)" stroke="#fbbf24"><rect x="-22" y="-92" width="44" height="44" rx="8" transform="rotate(45 0 -70)"/></g><g transform="rotate(45.0)" stroke="#fbbf24"><rect x="-22" y="-92" width="44" height="44" rx="8" transform="rotate(45 0 -70)"/></g><g transform="rotate(90.0)" stroke="#fbbf24"><rect x="-22" y="-92" width="44" height="44" rx="8" transform="rotate(45 0 -70)"/></g><g transform="rotate(135.0)" stroke="#fbbf24"><rect x="-22" y="-92" width="44" height="44" rx="8" transform="rotate(45 0 -70)"/></g><g transform="rotate(180.0)" stroke="#fbbf24"><rect x="-22" y="-92" width="44" height="44" rx="8" transform="rotate(45 0 -70)"/></g><g transform="rotate(225.0)" stroke="#fbbf24"><rect x="-22" y="-92" width="44" height="44" rx="8" transform="rotate(45 0 -70)"/></g><g transform="rotate(270.0)" stroke="#fbbf24"><rect x="-22" y="-92" width="44" height="44" rx="8" transform="rotate(45 0 -70)"/></g><g transform="rotate(315.0)" stroke="#fbbf24"><rect x="-22" y="-92" width="44" height="44" rx="8" transform="rotate(45 0 -70)"/></g></g><g class="b"><g transform="scale(.55)" stroke-width="4"><g transform="rotate(0.0)" stroke="#fff"><rect x="-22" y="-92" width="44" height="44" rx="8" transform="rotate(45 0 -70)"/></g><g transform="rotate(45.0)" stroke="#fff"><rect x="-22" y="-92" width="44" height="44" rx="8" transform="rotate(45 0 -70)"/></g><g transform="rotate(90.0)" stroke="#fff"><rect x="-22" y="-92" width="44" height="44" rx="8" transform="rotate(45 0 -70)"/></g><g transform="rotate(135.0)" stroke="#fff"><rect x="-22" y="-92" width="44" height="44" rx="8" transform="rotate(45 0 -70)"/></g><g transform="rotate(180.0)" stroke="#fff"><rect x="-22" y="-92" width="44" height="44" rx="8" transform="rotate(45 0 -70)"/></g><g transform="rotate(225.0)" stroke="#fff"><rect x="-22" y="-92" width="44" height="44" rx="8" transform="rotate(45 0 -70)"/></g><g transform="rotate(270.0)" stroke="#fff"><rect x="-22" y="-92" width="44" height="44" rx="8" transform="rotate(45 0 -70)"/></g><g transform="rotate(315.0)" stroke="#fff"><rect x="-22" y="-92" width="44" height="44" rx="8" transform="rotate(45 0 -70)"/></g></g></g></svg>
 
 </main></div>
 <footer class="foot"><div class="wrap"><div><a class="logo" href="index.html"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="26" fill="#0a1433"/><path d="M17 72 33 28 49 72M23 57h20M51 28 67 72 83 28" fill="none" stroke="url(#av)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>Aditya Variya</a><p>Social media growth and digital marketing for clients worldwide. Based in India, working on California time.</p></div>
 <nav aria-label="Pages"><h2>Agency</h2><a href="about.html">About us</a><a href="services.html">Services</a><a href="results.html">Results</a><a href="account-recovery.html">Account recovery</a><a href="book.html">Booking</a><a href="login.html">Client login</a><a href="contact.html">Contact</a></nav><nav aria-label="Policies"><h2>Policies</h2><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms and Conditions</a><a href="refund-policy.html">Refund Policy</a></nav>
 <p class="legal">© 2026 Aditya Variya. An independent agency, not affiliated with Meta, YouTube or Google.</p></div></footer>
 
-<script src="contact.js?v=20261229"></script>
 <script type="module" src="ui.js?v=20261231e"></script>
+<script>
+(()=>{const $=i=>document.getElementById(i),grid=$("bk-grid"),go=$("bk-go"),url=go.href,now=new Date(),pad=n=>String(n).padStart(2,"0");
+let off=0,picked="";
+function draw(){const m=new Date(now.getFullYear(),now.getMonth()+off,1),y=m.getFullYear(),mo=m.getMonth();
+$("bk-month").textContent=m.toLocaleDateString("en-US",{month:"long",year:"numeric"});
+$("bk-prev").disabled=off===0;$("bk-next").disabled=off===3;
+grid.innerHTML=["Su","Mo","Tu","We","Th","Fr","Sa"].map(d=>"<span>"+d+"</span>").join("")+"<i></i>".repeat(m.getDay());
+for(let d=1,n=new Date(y,mo+1,0).getDate();d<=n;d++){const b=document.createElement("button"),date=new Date(y,mo,d),key=y+"-"+pad(mo+1)+"-"+pad(d);
+b.type="button";b.style.setProperty("--i",d);b.textContent=d;b.disabled=date<new Date(now.getFullYear(),now.getMonth(),now.getDate());b.setAttribute("aria-pressed",key===picked);
+b.setAttribute("aria-label",date.toDateString());
+b.onclick=()=>{picked=key;go.href=url+"?month="+key.slice(0,7)+"&date="+key;go.textContent="See times for "+date.toLocaleDateString("en-US",{month:"short",day:"numeric"});
+grid.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))};grid.append(b)}}
+$("bk-prev").onclick=()=>{off--;draw()};$("bk-next").onclick=()=>{off++;draw()};$("bk-cal").hidden=false;draw()})();
+</script>
+<script>
+(()=>{const c=document.querySelector(".on-book .sheet");
+if(!c||!matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").matches)return;
+c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+c.style.transform="perspective(1200px) rotateX("+(-y*5)+"deg) rotateY("+(x*6)+"deg)"});
+c.addEventListener("pointerleave",()=>c.style.transform="")})();
+</script>
 </body>
 </html>
