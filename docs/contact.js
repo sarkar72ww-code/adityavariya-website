@@ -1,12 +1,12 @@
 // Booking form: requests are delivered by email through FormSubmit.
-const TO = ""; // Put the business email or FormSubmit string here to open booking.
+const TO = atob("c2Fya2FyNzJ3d0BnbWFpbC5jb20=");
 
 const $ = (id) => document.getElementById(id), form = $("book"), soon = $("soon");
-if (soon && TO) {
+if (soon) {
   if (form) soon.hidden = true;
   else soon.innerHTML = 'Send us a message with the <a href="book.html">booking form</a>.';
 }
-if (form && TO) {
+if (form) {
   form.firstElementChild.disabled = false;
   const zone = $("zone"), date = $("date"), time = $("time");
   const fmt = (t, z, o) => new Intl.DateTimeFormat("en-US", { timeZone: z, ...o }).format(t);

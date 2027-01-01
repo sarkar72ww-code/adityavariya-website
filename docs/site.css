@@ -125,3 +125,4 @@ form{box-shadow:0 0 30px #2f8bff44,inset 0 0 24px #2f8bff22}
 @media(prefers-reduced-motion:reduce){.chart::after{animation:none}}
 
 svg.spin,svg.avsky{display:none!important}.y2222{display:block;width:min(92vw,380px);aspect-ratio:1;margin:20px auto 36px}
+
